@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Брейн-Ринг: Текстовые задачи</title>
+    <style>
+        :root {
+            --orange: #FF9800;
+            --green: #4CAF50;
+            --yellow: #FFEB3B;
+            --blue: #2196F3;
+            --purple: #9C27B0;
+            --red: #F44336;
+            --bg: #FFF8E1;
+            --text: #333;
+            --card-bg: #fff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.15);
+            --font-main: 'Segoe Print', 'Comic Sans MS', 'Segoe UI', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 50%, #FFCC80 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .promo-card {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            width: 260px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 900;
+            text-align: center;
+            border: 2px solid var(--orange);
+            transition: transform 0.3s, opacity 0.3s;
+            animation: float 4s ease-in-out infinite;
+            cursor: default;
+        }
+        @media (max-width: 600px) {
+            .promo-card { width: 90%; left: 5%; right: 5%; bottom: 5px; padding: 10px; }
+        }
+        .promo-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+        .promo-logo { width: 50px; height: 50px; margin: 0 auto 10px; background: linear-gradient(135deg, var(--orange), var(--yellow)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .promo-title { font-weight: bold; color: var(--purple); font-size: 1rem; margin-bottom: 5px; line-height: 1.2; }
+        .promo-sub { font-size: 0.8rem; color: #666; margin-bottom: 8px; }
+        .promo-author { font-weight: bold; color: var(--blue); font-size: 0.95rem; margin-bottom: 2px; }
+        .promo-role { font-size: 0.7rem; color: #888; margin-bottom: 10px; }
+        .promo-phone { margin: 10px 0; font-size: 0.95rem; font-weight: bold; color: var(--green); }
+        .promo-phone a { color: var(--green); text-decoration: none; transition: color 0.2s; }
+        .promo-phone a:hover { color: #388E3C; text-decoration: underline; }
+        .vk-link { display: inline-block; margin-top: 5px; padding: 5px 14px; background: var(--blue); color: #fff; border-radius: 20px; font-size: 0.8rem; text-decoration: none; transition: background 0.2s; }
+        .vk-link:hover { background: #1976D2; }
+        .container { width: 100%; max-width: 900px; padding: 20px; }
+        .screen { display: none; background: var(--card-bg); border-radius: 24px; padding: 40px; box-shadow: var(--shadow); text-align: center; animation: fadeIn 0.5s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounceIn { 0% { transform: scale(0.3); opacity: 0; } 50% { transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        h1 { font-size: clamp(2rem, 5vw, 3rem); color: var(--orange); margin-bottom: 10px; text-shadow: 2px 2px 0 #FFE082; }
+        h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); color: var(--blue); margin-bottom: 20px; }
+        h3 { font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--text); margin-bottom: 15px; }
+        p, .subtitle { font-size: clamp(1rem, 2.5vw, 1.3rem); color: #555; margin-bottom: 20px; line-height: 1.5; }
+        .btn { display: inline-block; padding: 15px 40px; font-family: var(--font-main); font-size: clamp(1rem, 2.5vw, 1.3rem); border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 8px rgba(0,0,0,0.2); margin: 8px; text-decoration: none; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary { background: linear-gradient(135deg, var(--orange), #F57C00); color: #fff; font-size: clamp(1.2rem, 3vw, 1.5rem); padding: 18px 50px; animation: pulse 2s infinite; }
+        .btn-secondary { background: linear-gradient(135deg, var(--blue), #1976D2); color: #fff; }
+        .btn-option { display: block; width: 100%; max-width: 600px; margin: 12px auto; padding: 18px 30px; background: linear-gradient(135deg, #F5F5F5, #E0E0E0); color: var(--text); border: 3px solid transparent; font-size: clamp(1rem, 2.2vw, 1.3rem); text-align: left; }
+        .btn-option:hover { border-color: var(--orange); background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
+        .btn-option.correct { background: linear-gradient(135deg, #C8E6C9, #A5D6A7); border-color: var(--green); }
+        .btn-option.wrong { background: linear-gradient(135deg, #FFCDD2, #EF9A9A); border-color: var(--red); }
+        .input-group { margin: 15px auto; max-width: 400px; }
+        .input-group input { width: 100%; padding: 15px 20px; font-family: var(--font-main); font-size: clamp(1rem, 2.5vw, 1.2rem); border: 3px solid #E0E0E0; border-radius: 15px; outline: none; transition: border-color 0.3s; text-align: center; }
+        .input-group input:focus { border-color: var(--orange); }
+        .team-inputs { display: flex; flex-direction: column; gap: 12px; align-items: center; margin: 20px 0; }
+        .scoreboard { display: flex; justify-content: center; gap: 30px; margin: 20px 0; flex-wrap: wrap; }
+        .score-card { background: linear-gradient(135deg, #F5F5F5, #E0E0E0); padding: 15px 25px; border-radius: 15px; min-width: 150px; border: 3px solid transparent; transition: all 0.3s; }
+        .score-card.active-team { border-color: var(--orange); background: linear-gradient(135deg, #FFF3E0, #FFE0B2); transform: scale(1.05); }
+        .team-name-display { font-size: 1.1rem; color: #555; margin-bottom: 5px; }
+        .team-score { font-size: 1.8rem; font-weight: bold; color: var(--orange); }
+        .turn-indicator { font-size: 1.2rem; color: var(--blue); margin: 10px 0 20px; animation: pulse 1.5s infinite; }
+        .levels-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 30px 0; }
+        .level-card { background: var(--card-bg); border-radius: 20px; padding: 25px 20px; min-width: 180px; text-align: center; box-shadow: var(--shadow); transition: all 0.3s; cursor: pointer; }
+        .level-card:hover:not(.disabled) { transform: translateY(-5px); }
+        .level-card.disabled { opacity: 0.4; cursor: not-allowed; }
+        .level-icon { font-size: 3rem; margin-bottom: 10px; }
+        .level-name { font-size: 1.3rem; font-weight: bold; margin-bottom: 5px; }
+        .level-points { font-size: 1rem; color: #777; }
+        .level-remaining { font-size: 0.9rem; color: var(--blue); margin-top: 8px; }
+        .question-display { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); border-radius: 20px; padding: 25px; margin: 20px 0; font-size: clamp(1rem, 2.2vw, 1.2rem); line-height: 1.6; text-align: left; }
+        .question-category { font-size: 0.9rem; color: var(--blue); margin-bottom: 8px; font-weight: bold; }
+        .feedback { font-size: 2rem; margin: 20px 0; animation: bounceIn 0.5s ease; }
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong { color: var(--red); }
+        .options-container { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 20px 0; }
+        .results-screen { background: linear-gradient(135deg, #FFF9C4, #FFF176); }
+        .winner-emoji { font-size: 5rem; animation: float 3s ease-in-out infinite; }
+        .winner-text { font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--orange); margin: 20px 0; font-weight: bold; }
+        .final-scores { background: #fff; border-radius: 20px; padding: 25px; margin: 20px 0; box-shadow: var(--shadow); }
+        .final-score-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; margin: 10px 0; border-radius: 12px; background: #F5F5F5; font-size: 1.3rem; }
+        .final-score-row.winner { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); border: 3px solid var(--orange); }
+        .final-score-name { font-weight: bold; }
+        .final-score-points { color: var(--orange); font-weight: bold; font-size: 1.5rem; }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
+        .progress-bar { width: 100%; height: 12px; background: #E0E0E0; border-radius: 10px; overflow: hidden; margin: 15px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), #8BC34A); border-radius: 10px; transition: width 0.5s ease; }
+        .progress-text { font-size: 0.9rem; color: #777; margin-top: 5px; }
+        .sound-toggle { position: fixed; top: 20px; right: 20px; background: #fff; border: none; border-radius: 50%; width: 50px; height: 50px; font-size: 1.5rem; cursor: pointer; box-shadow: var(--shadow); transition: all 0.3s; z-index: 100; }
+        .sound-toggle:hover { transform: scale(1.1); }
+        @media (max-width: 768px) {
+            .screen { padding: 25px 15px; }
+            .levels-container { gap: 10px; }
+            .level-card { min-width: 140px; padding: 20px 15px; }
+            .scoreboard { gap: 15px; }
+            .score-card { min-width: 120px; padding: 10px 15px; }
+        }
+        @media (max-width: 480px) {
+            .btn { padding: 12px 25px; }
+            .btn-option { padding: 14px 20px; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()">🔊</button>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="promo-card">
+        <div class="promo-logo">🎓</div>
+        <div class="promo-title">Мягкая математика</div>
+        <div class="promo-sub">подготовка к ОГЭ, ЕГЭ, олимпиады</div>
+        <div class="promo-author">Мария Абрамова</div>
+        <div class="promo-role">эксперт образовательных траекторий<br>по математике, HR.</div>
+        <div class="promo-phone">📞 <a href="tel:89107495005">8 (910) 749-50-05</a></div>
+        <a href="https://vk.com/smartskillsmaria" target="_blank" class="vk-link">Связаться ВКонтакте</a>
+    </div>
+
+    <div class="container">
+        <div id="screen-welcome" class="screen active">
+            <h1>🧠 Брейн-Ринг</h1>
+            <h2>Текстовые задачи</h2>
+            <p>Команды соревнуются, выбирая уровень сложности! 🎯<br>За правильные ответы начисляются баллы!</p>
+            <h3>👥 Введите названия команд:</h3>
+            <div class="team-inputs">
+                <div class="input-group"><input type="text" id="team1-name" placeholder="Команда 1 (или оставьте пустым)"></div>
+                <div class="input-group"><input type="text" id="team2-name" placeholder="Команда 2 (или оставьте пустым)"></div>
+                <div class="input-group"><input type="text" id="team3-name" placeholder="Команда 3 (по желанию)"></div>
+            </div>
+            <button class="btn btn-primary" onclick="startGame()">🚀 Начать игру</button>
+        </div>
+
+        <div id="screen-game" class="screen">
+            <h1>🎮 Брейн-Ринг</h1>
+            <div class="scoreboard" id="scoreboard"></div>
+            <div class="turn-indicator" id="turn-indicator"></div>
+            <h3>Выберите уровень сложности:</h3>
+            <div class="levels-container">
+                <div class="level-card" id="level-easy" onclick="selectLevel('easy')">
+                    <div class="level-icon">🟢</div><div class="level-name">Лёгкий</div><div class="level-points">10 баллов</div><div class="level-remaining" id="easy-remaining">5 вопросов</div>
+                </div>
+                <div class="level-card" id="level-medium" onclick="selectLevel('medium')">
+                    <div class="level-icon">🟡</div><div class="level-name">Средний</div><div class="level-points">20 баллов</div><div class="level-remaining" id="medium-remaining">5 вопросов</div>
+                </div>
+                <div class="level-card" id="level-hard" onclick="selectLevel('hard')">
+                    <div class="level-icon">🔴</div><div class="level-name">Сложный</div><div class="level-points">30 баллов</div><div class="level-remaining" id="hard-remaining">5 вопросов</div>
+                </div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="progress-text" id="progress-text">Вопрос 0 из 15</div>
+        </div>
+
+        <div id="screen-question" class="screen">
+            <div id="question-header"></div>
+            <div class="question-display" id="question-text"></div>
+            <div class="options-container" id="options-container"></div>
+            <div id="feedback" class="feedback" style="display: none;"></div>
+            <button id="next-btn" class="btn btn-secondary" style="display: none;" onclick="nextQuestion()">Далее ➡️</button>
+        </div>
+
+        <div id="screen-results" class="screen results-screen">
+            <div class="winner-emoji" id="winner-emoji">🏆</div>
+            <h1>Игра завершена!</h1>
+            <div class="winner-text" id="winner-text"></div>
+            <div class="final-scores" id="final-scores"></div>
+            <button class="btn btn-primary" onclick="restartGame()">🔄 Сыграть снова</button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           БАЗА ВОПРОСОВ ПО ТЕКСТОВЫМ ЗАДАЧАМ (15 ШТ.)
+           ========================================== */
+        const QUESTIONS = {
+            easy: [
+                {
+                    category: "🚗 Средняя скорость",
+                    question: "Первый час автомобиль ехал со скоростью 115 км/ч, следующие три часа — со скоростью 45 км/ч, а затем два часа — со скоростью 40 км/ч. Найдите среднюю скорость автомобиля на протяжении всего пути.",
+                    options: ["50 км/ч", "55 км/ч", "60 км/ч", "65 км/ч"],
+                    correct: 1
+                },
+                {
+                    category: "🔧 Совместная работа",
+                    question: "Один мастер может выполнить заказ за 36 часов, а другой — за 12 часов. За сколько часов выполнят этот заказ оба мастера, работая вместе?",
+                    options: ["6 ч", "8 ч", "9 ч", "10 ч"],
+                    correct: 2
+                },
+                {
+                    category: "🌿 Прополка грядки",
+                    question: "Катя и Настя, работая вместе, пропалывают грядку за 24 минуты, а одна Настя — за 42 минуты. За сколько минут пропалывает грядку одна Катя?",
+                    options: ["48 мин", "50 мин", "56 мин", "60 мин"],
+                    correct: 2
+                },
+                {
+                    category: "🚢 Теплоход и стоянка",
+                    question: "Теплоход проходит 48 км по течению реки, после стоянки (5 часов) возвращается. Скорость течения 4 км/ч. Весь путь занял 10 часов. Найдите скорость теплохода в неподвижной воде.",
+                    options: ["16 км/ч", "18 км/ч", "20 км/ч", "22 км/ч"],
+                    correct: 2
+                },
+                {
+                    category: "🚴 Велосипедисты",
+                    question: "Два велосипедиста отправились в 80-километровый пробег. Первый ехал на 2 км/ч быстрее второго и прибыл на 2 часа раньше. Найдите скорость велосипедиста, пришедшего вторым.",
+                    options: ["6 км/ч", "8 км/ч", "10 км/ч", "12 км/ч"],
+                    correct: 1
+                }
+            ],
+            medium: [
+                {
+                    category: "🌊 Движение по реке",
+                    question: "Моторная лодка прошла против течения 255 км и вернулась, затратив на обратный путь на 2 часа меньше. Скорость течения 1 км/ч. Найдите скорость лодки в неподвижной воде.",
+                    options: ["14 км/ч", "15 км/ч", "16 км/ч", "18 км/ч"],
+                    correct: 2
+                },
+                {
+                    category: "🚢 Теплоход по течению",
+                    question: "Теплоход проходит 80 км по течению, стоит 4 часа, возвращается. Скорость течения 2 км/ч. Весь путь занял 13 часов. Найдите скорость теплохода в неподвижной воде.",
+                    options: ["16 км/ч", "18 км/ч", "20 км/ч", "22 км/ч"],
+                    correct: 1
+                },
+                {
+                    category: "⚗️ Смеси и сплавы",
+                    question: "Первый сплав содержит 40% меди, второй — 25%. Масса первого больше второго на 10 кг. Из них получили третий сплав с 35% меди. Найдите массу третьего сплава.",
+                    options: ["40 кг", "45 кг", "50 кг", "55 кг"],
+                    correct: 2
+                },
+                {
+                    category: "💧 Три насоса",
+                    question: "Три насоса наполняют бак за 11, 15 и 110 минут соответственно. За сколько минут наполнят бак все три насоса, работая одновременно?",
+                    options: ["5 мин", "6 мин", "8 мин", "10 мин"],
+                    correct: 1
+                },
+                {
+                    category: "🔩 Детали и работа",
+                    question: "Заказ на 323 детали первый рабочий выполняет на 2 часа быстрее второго. Первый делает на 2 детали в час больше. Сколько деталей в час делает первый рабочий?",
+                    options: ["17 шт", "19 шт", "21 шт", "23 шт"],
+                    correct: 1
+                }
+            ],
+            hard: [
+                {
+                    category: "🛥️ Баржа по озеру",
+                    question: "Пристани А и В на озере, расстояние 288 км. Баржа пошла из А в В. На следующий день вернулась со скоростью на 1 км/ч больше, сделав остановку на 4 часа. Время обратного пути равно времени пути из А в В. Найдите скорость баржи из А в В.",
+                    options: ["6 км/ч", "8 км/ч", "9 км/ч", "12 км/ч"],
+                    correct: 1
+                },
+                {
+                    category: "🌊 Скорость течения",
+                    question: "Моторная лодка прошла против течения 48 км и вернулась, затратив на обратный путь на 8 часов меньше. Скорость лодки в неподвижной воде 8 км/ч. Найдите скорость течения.",
+                    options: ["2 км/ч", "4 км/ч", "6 км/ч", "8 км/ч"],
+                    correct: 1
+                },
+                {
+                    category: "🏭 Оптимизация завода",
+                    question: "Строительство завода стоит 78 млн руб. Затраты на x тыс. ед. продукции: 0,5x²+2x+6 млн/год. Прибыль: px−(0,5x²+2x+6). При каком наименьшем p строительство окупится за 3 года? (x выбирается для максимизации прибыли).",
+                    options: ["8 тыс. руб", "9 тыс. руб", "10 тыс. руб", "11 тыс. руб"],
+                    correct: 2
+                },
+                {
+                    category: "🚤 Катер по реке",
+                    question: "Катер вышел в 10:00, прошёл 35 км, стоянка 4 часа, вернулся в 18:00. Скорость течения 3 км/ч. Найдите собственную скорость катера.",
+                    options: ["15 км/ч", "18 км/ч", "20 км/ч", "21 км/ч"],
+                    correct: 1
+                },
+                {
+                    category: "🚂 Поезда навстречу",
+                    question: "Скорый и пассажирский поезда едут навстречу (85 км/ч и 55 км/ч). Длина пассажирского — 250 м. Время прохождения мимо — 30 сек. Найдите длину скорого поезда.",
+                    options: ["917 м", "950 м", "1000 м", "1167 м"],
+                    correct: 0
+                }
+            ]
+        };
+
+        /* ==========================================
+           СОСТОЯНИЕ ИГРЫ
+           ========================================== */
+        let gameState = {
+            teams: [],
+            currentTeamIndex: 0,
+            questionsRemaining: { easy: 5, medium: 5, hard: 5 },
+            usedQuestions: { easy: [], medium: [], hard: [] },
+            totalAnswered: 0,
+            soundEnabled: true,
+            audioContext: null
+        };
+
+        /* ==========================================
+           ЗВУКОВОЙ ДВИЖОК (Web Audio API)
+           ========================================== */
+        function initAudio() {
+            if (!gameState.audioContext) {
+                gameState.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playCorrectSound() {
+            if (!gameState.soundEnabled) return;
+            initAudio();
+            const ctx = gameState.audioContext;
+            const notes = [523.25, 659.25, 783.99];
+            notes.forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = freq; osc.type = 'triangle';
+                gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.1 + 0.4);
+                osc.start(ctx.currentTime + i * 0.1); osc.stop(ctx.currentTime + i * 0.1 + 0.4);
+            });
+        }
+
+        function playWrongSound() {
+            if (!gameState.soundEnabled) return;
+            initAudio();
+            const ctx = gameState.audioContext;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.frequency.value = 200; osc.type = 'sawtooth';
+            gain.gain.setValueAtTime(0.2, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+            osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.3);
+        }
+
+        function playFanfare() {
+            if (!gameState.soundEnabled) return;
+            initAudio();
+            const ctx = gameState.audioContext;
+            const melody = [
+                { freq: 523.25, time: 0, dur: 0.2 }, { freq: 523.25, time: 0.2, dur: 0.2 },
+                { freq: 523.25, time: 0.4, dur: 0.2 }, { freq: 523.25, time: 0.6, dur: 0.4 },
+                { freq: 415.30, time: 1.1, dur: 0.15 }, { freq: 466.16, time: 1.3, dur: 0.15 },
+                { freq: 523.25, time: 1.5, dur: 0.3 }, { freq: 466.16, time: 1.9, dur: 0.15 },
+                { freq: 523.25, time: 2.1, dur: 0.6 }
+            ];
+            melody.forEach(note => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = note.freq; osc.type = 'triangle';
+                gain.gain.setValueAtTime(0.3, ctx.currentTime + note.time);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + note.time + note.dur);
+                osc.start(ctx.currentTime + note.time); osc.stop(ctx.currentTime + note.time + note.dur);
+            });
+        }
+
+        function toggleSound() {
+            gameState.soundEnabled = !gameState.soundEnabled;
+            document.getElementById('sound-toggle').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+        }
+
+        /* ==========================================
+           КОНФЕТТИ (CANVAS)
+           ========================================== */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimationId = null;
+
+        function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+        resizeConfetti();
+        window.addEventListener('resize', resizeConfetti);
+
+        function createConfetti(count = 50) {
+            const colors = ['#FF9800', '#4CAF50', '#2196F3', '#FFEB3B', '#9C27B0', '#F44336', '#00BCD4'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width, y: -10 - Math.random() * confettiCanvas.height,
+                    w: Math.random() * 10 + 5, h: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2, angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.2, drift: (Math.random() - 0.5) * 2
+                });
+            }
+            if (!confettiAnimationId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach((p, index) => {
+                p.y += p.speed; p.x += p.drift; p.angle += p.spin;
+                confettiCtx.save(); confettiCtx.translate(p.x, p.y); confettiCtx.rotate(p.angle);
+                confettiCtx.fillStyle = p.color; confettiCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h); confettiCtx.restore();
+                if (p.y > confettiCanvas.height + 20) confettiParticles.splice(index, 1);
+            });
+            if (confettiParticles.length > 0) confettiAnimationId = requestAnimationFrame(animateConfetti);
+            else confettiAnimationId = null;
+        }
+
+        /* ==========================================
+           УПРАВЛЕНИЕ ЭКРАНАМИ
+           ========================================== */
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        /* ==========================================
+           НАЧАЛО ИГРЫ
+           ========================================== */
+        function startGame() {
+            const t1 = document.getElementById('team1-name').value.trim();
+            const t2 = document.getElementById('team2-name').value.trim();
+            const t3 = document.getElementById('team3-name').value.trim();
+            gameState.teams = [
+                { name: t1 || '🦁 Команда 1', score: 0 },
+                { name: t2 || '🐯 Команда 2', score: 0 }
+            ];
+            if (t3) gameState.teams.push({ name: t3, score: 0 });
+            gameState.currentTeamIndex = 0;
+            gameState.questionsRemaining = { easy: 5, medium: 5, hard: 5 };
+            gameState.usedQuestions = { easy: [], medium: [], hard: [] };
+            gameState.totalAnswered = 0;
+            initAudio();
+            updateScoreboard(); updateLevelCards(); updateProgress();
+            showScreen('screen-game');
+        }
+
+        /* ==========================================
+           ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+           ========================================== */
+        function updateScoreboard() {
+            document.getElementById('scoreboard').innerHTML = gameState.teams.map((team, i) => `
+                <div class="score-card ${i === gameState.currentTeamIndex ? 'active-team' : ''}">
+                    <div class="team-name-display">${team.name}</div>
+                    <div class="team-score">${team.score}</div>
+                </div>
+            `).join('');
+            document.getElementById('turn-indicator').innerHTML = `🎯 Ходит: <strong>${gameState.teams[gameState.currentTeamIndex].name}</strong>`;
+        }
+
+        function updateLevelCards() {
+            ['easy', 'medium', 'hard'].forEach(level => {
+                const count = gameState.questionsRemaining[level];
+                const card = document.getElementById(`level-${level}`);
+                document.getElementById(`${level}-remaining`).textContent = `${count} вопросов`;
+                if (count === 0) { card.classList.add('disabled'); card.onclick = null; }
+                else { card.classList.remove('disabled'); }
+            });
+        }
+
+        function updateProgress() {
+            const pct = (gameState.totalAnswered / 15) * 100;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `Вопрос ${gameState.totalAnswered} из 15`;
+        }
+
+        /* ==========================================
+           ИГРОВАЯ ЛОГИКА
+           ========================================== */
+        function selectLevel(level) {
+            if (gameState.questionsRemaining[level] === 0) return;
+            const available = QUESTIONS[level].map((q, i) => i).filter(i => !gameState.usedQuestions[level].includes(i));
+            const randomIndex = available[Math.floor(Math.random() * available.length)];
+            gameState.usedQuestions[level].push(randomIndex);
+            gameState.questionsRemaining[level]--;
+            const points = level === 'easy' ? 10 : level === 'medium' ? 20 : 30;
+            showQuestion(QUESTIONS[level][randomIndex], points, level);
+        }
+
+        function showQuestion(question, points, level) {
+            const levelNames = { easy: 'Лёгкий', medium: 'Средний', hard: 'Сложный' };
+            const levelEmojis = { easy: '🟢', medium: '🟡', hard: '🔴' };
+            document.getElementById('question-header').innerHTML = `<p>${levelEmojis[level]} ${levelNames[level]} уровень • ${points} баллов</p>`;
+            document.getElementById('question-text').innerHTML = `<div class="question-category">${question.category}</div>${question.question}`;
+            document.getElementById('options-container').innerHTML = question.options.map((opt, i) => `
+                <button class="btn btn-option" onclick="checkAnswer(${i}, ${question.correct}, ${points})">
+                    ${String.fromCharCode(65 + i)}) ${opt}
+                </button>
+            `).join('');
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+            showScreen('screen-question');
+        }
+
+        function checkAnswer(selected, correct, points) {
+            const buttons = document.querySelectorAll('.btn-option');
+            const feedback = document.getElementById('feedback');
+            buttons.forEach(btn => btn.onclick = null);
+            buttons[correct].classList.add('correct');
+            if (selected !== correct) buttons[selected].classList.add('wrong');
+            
+            if (selected === correct) {
+                gameState.teams[gameState.currentTeamIndex].score += points;
+                feedback.innerHTML = '✅ Правильно! +' + points + ' баллов';
+                feedback.className = 'feedback correct';
+                playCorrectSound();
+                createConfetti(30);
+            } else {
+                feedback.innerHTML = '❌ Неправильно!';
+                feedback.className = 'feedback wrong';
+                playWrongSound();
+            }
+            feedback.style.display = 'block';
+            gameState.totalAnswered++;
+            updateScoreboard(); updateProgress();
+            
+            const nextBtn = document.getElementById('next-btn');
+            if (gameState.totalAnswered >= 15) {
+                nextBtn.textContent = 'Результаты 🏆';
+                nextBtn.onclick = showResults;
+            } else {
+                nextBtn.textContent = 'Далее ➡️';
+                nextBtn.onclick = nextQuestion;
+            }
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            gameState.currentTeamIndex = (gameState.currentTeamIndex + 1) % gameState.teams.length;
+            const totalRemaining = gameState.questionsRemaining.easy + gameState.questionsRemaining.medium + gameState.questionsRemaining.hard;
+            if (totalRemaining === 0) { showResults(); return; }
+            updateScoreboard(); updateLevelCards();
+            showScreen('screen-game');
+        }
+
+        function showResults() {
+            const sorted = [...gameState.teams].sort((a, b) => b.score - a.score);
+            const winner = sorted[0];
+            let message, emoji;
+            if (winner.score >= 100) { message = '🌟 Невероятно! Вы — настоящие гении математики!'; emoji = '👑'; }
+            else if (winner.score >= 60) { message = '🎉 Отличная работа! Вы прекрасно разбираетесь в текстовых задачах!'; emoji = '🏆'; }
+            else if (winner.score >= 30) { message = '👏 Хороший результат! Продолжайте тренироваться!'; emoji = '🥈'; }
+            else { message = '💪 Не сдавайтесь! Практика ведёт к совершенству!'; emoji = '🌱'; }
+            document.getElementById('winner-text').textContent = message;
+            document.getElementById('winner-emoji').textContent = emoji;
+            document.getElementById('final-scores').innerHTML = sorted.map((team, i) => `
+                <div class="final-score-row ${i === 0 ? 'winner' : ''}">
+                    <span class="final-score-name">${i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉'} ${team.name}</span>
+                    <span class="final-score-points">${team.score} баллов</span>
+                </div>
+            `).join('');
+            showScreen('screen-results');
+            playFanfare();
+            createConfetti(100);
+            setTimeout(() => createConfetti(50), 1000);
+        }
+
+        function restartGame() {
+            confettiParticles = [];
+            if (confettiAnimationId) { cancelAnimationFrame(confettiAnimationId); confettiAnimationId = null; }
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            showScreen('screen-welcome');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('team1-name').focus();
+        });
+    </script>
+</body>
+</html>
+
